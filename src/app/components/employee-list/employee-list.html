@@ -1,0 +1,92 @@
+<div class="dashboard">
+
+  <div class="header">
+    <div>
+      <h1>Employee Management</h1>
+      <p>View and manage employee records</p>
+    </div>
+
+    <button routerLink="/employees/add" class="add-btn">
+      + Add Employee
+    </button>
+  </div>
+  <p *ngIf="successMessage" class="success">
+  {{ successMessage }}
+</p>
+  <app-search-bar
+    (filterChange)="applyFilters($event)">
+  </app-search-bar>
+
+  <p *ngIf="loading">Loading employees...</p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="!loading && !errorMessage">
+    Showing {{ filteredEmployees.length }} of
+    {{ employees.length }} employees
+  </p>
+
+  <table *ngIf="!loading && filteredEmployees.length > 0">
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Designation</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let employee of filteredEmployees">
+
+        <td>{{ employee.id }}</td>
+        <td>{{ employee.name }}</td>
+        <td>{{ employee.email }}</td>
+        <td>{{ employee.department }}</td>
+        <td>{{ employee.designation }}</td>
+
+        <td>
+          <span
+            class="status"
+            [ngClass]="employee.status === 'Active'
+              ? 'active' : 'inactive'">
+
+            {{ employee.status }}
+
+          </span>
+        </td>
+
+        <td>
+
+          <button
+            class="edit-btn"
+            [routerLink]="['/employees/edit', employee.id]">
+            Edit
+          </button>
+
+          <button
+            class="delete-btn"
+            (click)="deleteEmployee(employee.id!)">
+            Delete
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+  <p *ngIf="!loading && !errorMessage && filteredEmployees.length === 0">
+    No employees found.
+  </p>
+
+</div>

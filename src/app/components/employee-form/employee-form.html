@@ -1,0 +1,159 @@
+<div class="form-container">
+
+  <a routerLink="/employees" class="back-link">
+    ← Back to Employees
+  </a>
+
+  <h1>{{ isEditMode ? 'Edit Employee' : 'Add Employee' }}</h1>
+
+  <p class="subtitle">
+    {{ isEditMode
+      ? 'Update employee information'
+      : 'Enter the details of the new employee' }}
+  </p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading">Loading employee details...</p>
+
+  <form
+    *ngIf="!loading && !loadFailed"
+    [formGroup]="employeeForm"
+    (ngSubmit)="onSubmit()">
+
+    <!-- Employee Name -->
+
+    <div class="form-group">
+
+      <label for="name">Full Name *</label>
+
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        placeholder="Enter employee name">
+
+      <small
+        *ngIf="employeeForm.controls.name.touched
+        && employeeForm.controls.name.invalid">
+
+        Employee name is required.
+
+      </small>
+
+    </div>
+
+    <!-- Email -->
+
+    <div class="form-group">
+
+      <label for="email">Email Address *</label>
+
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="Enter email address">
+
+      <small
+        *ngIf="employeeForm.controls.email.touched
+        && employeeForm.controls.email.invalid">
+
+        Enter a valid email address.
+
+      </small>
+
+    </div>
+
+    <!-- Department -->
+
+    <div class="form-group">
+
+      <label for="department">Department *</label>
+
+      <select id="department" formControlName="department">
+
+        <option value="">Select Department</option>
+        <option value="IT">IT</option>
+        <option value="HR">HR</option>
+        <option value="Finance">Finance</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Operations">Operations</option>
+
+      </select>
+
+      <small
+        *ngIf="employeeForm.controls.department.touched
+        && employeeForm.controls.department.invalid">
+
+        Please select a department.
+
+      </small>
+
+    </div>
+
+    <!-- Designation -->
+
+    <div class="form-group">
+
+      <label for="designation">Designation *</label>
+
+      <input
+        id="designation"
+        type="text"
+        formControlName="designation"
+        placeholder="Enter designation">
+
+      <small
+        *ngIf="employeeForm.controls.designation.touched
+        && employeeForm.controls.designation.invalid">
+
+        Designation is required.
+
+      </small>
+
+    </div>
+
+    <!-- Status -->
+
+    <div class="form-group">
+
+      <label for="status">Status *</label>
+
+      <select id="status" formControlName="status">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="form-actions">
+
+      <button
+        type="button"
+        routerLink="/employees"
+        class="cancel-btn">
+
+        Cancel
+
+      </button>
+
+      <button
+        type="submit"
+        class="save-btn"
+        [disabled]="saving">
+
+        {{ saving ? 'Saving...' :
+          isEditMode ? 'Update Employee' : 'Add Employee' }}
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

@@ -1,0 +1,36 @@
+{
+  "employees": [
+    {
+      "id": 3,
+      "name": "Sneha Patel",
+      "email": "sneha@example.com",
+      "department": "Finance",
+      "designation": "Analyst",
+      "status": "Inactive"
+    },
+    {
+      "name": "Kiran Kumar",
+      "email": "kiran@example.com",
+      "department": "IT",
+      "designation": "Developer",
+      "status": "Active",
+      "id": 5
+    },
+    {
+      "name": "Divya Sharma",
+      "email": "divya@example.com",
+      "department": "Marketing",
+      "designation": "Executive",
+      "status": "Inactive",
+      "id": 6
+    },
+    {
+      "name": "Arjun Reddy",
+      "email": "arjun@example.com",
+      "department": "Operations",
+      "designation": "Manager",
+      "status": "Active",
+      "id": 7
+    }
+  ]
+}

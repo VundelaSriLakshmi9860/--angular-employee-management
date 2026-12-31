@@ -1,59 +1,73 @@
-# EmployeeManagement
+# Employee Management Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.43.
+## Project Overview
 
-## Development server
+This is an Employee Management Dashboard developed using Angular as part of the Apprenticeship Program – Milestone M2.
 
-To start a local development server, run:
+The application allows users to view, add, edit, delete and search employee records. JSON Server is used as a mock REST API to store and retrieve employee data.
 
-```bash
-ng serve
-```
+## Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- View employee records in a table.
+- Add new employees.
+- Edit existing employee details.
+- Delete employees with confirmation.
+- Search employees by name.
+- Filter employees by department and status.
+- Form validation for required fields and email.
+- Automatic employee list updates.
+- API error handling.
+- Loading indicators.
+- Success notifications.
 
-## Code scaffolding
+## Technologies Used
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Angular 20
+- TypeScript
+- HTML
+- CSS
+- JSON Server
+- REST API
 
-```bash
-ng generate component component-name
-```
+## Angular Concepts Used
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Standalone Components
+- Data Binding
+- Structural and Attribute Directives
+- Services and Dependency Injection
+- Angular Routing
+- Reactive Forms
+- HttpClient
+- Observables
+- Error Handling
 
-```bash
-ng generate --help
-```
+## Setup Instructions
 
-## Building
+1. Clone the repository and open the project folder.
+2. Install the dependencies using `npm install`.
+3. Start the frontend using `npm start`.
+4. Open another terminal and start the backend using `npm run server`.
+5. Open `http://localhost:4200` in the browser.
 
-To build the project run:
+Both the frontend and backend must be running.
 
-```bash
-ng build
-```
+## API Endpoints
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /employees | Get all employees |
+| GET | /employees/:id | Get an employee |
+| POST | /employees | Add an employee |
+| PUT | /employees/:id | Update an employee |
+| DELETE | /employees/:id | Delete an employee |
 
-## Running unit tests
+## Assumptions
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+- JSON Server is used as a mock backend for local development.
+- Employee IDs are generated automatically.
+- Employees can have Active or Inactive status.
+- Department options are predefined.
+- Search and filtering are performed on the frontend.
+- Authentication is outside the scope of this assignment.
+- Employee data is sample data.
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
